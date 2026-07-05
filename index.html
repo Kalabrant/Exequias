@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ritual de exequias para celebrar en la casa o en la funeraria.">
+  <title>Ritual de Exequias</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ======== PANTALLA DE CONFIGURACIÓN ======== -->
+  <main id="setup" class="pantalla">
+    <header class="cabecera-setup">
+      <div class="cruz">&#10013;</div>
+      <h1>Ritual de Exequias</h1>
+      <p class="subtitulo">Prepare la celebración con unos pocos toques</p>
+    </header>
+
+    <section class="grupo">
+      <h2>Nombre (opcional)</h2>
+      <input type="text" id="nombre" placeholder="Nombre de pila del difunto / de la difunta" autocomplete="off">
+    </section>
+
+    <section class="grupo">
+      <h2>Sexo</h2>
+      <div class="botones" id="grupo-sexo">
+        <button type="button" data-valor="M">Varón</button>
+        <button type="button" data-valor="F">Mujer</button>
+      </div>
+    </section>
+
+    <section class="grupo">
+      <h2>Edad</h2>
+      <div class="botones" id="grupo-edad">
+        <button type="button" data-valor="nino">Niño / Niña</button>
+        <button type="button" data-valor="joven">Joven</button>
+        <button type="button" data-valor="adulto">Adulto / Adulta</button>
+        <button type="button" data-valor="anciano">Anciano / Anciana</button>
+      </div>
+    </section>
+
+    <section class="grupo">
+      <h2>Lugar</h2>
+      <div class="botones" id="grupo-lugar">
+        <button type="button" data-valor="casa">En la casa</button>
+        <button type="button" data-valor="funeraria">En la funeraria</button>
+      </div>
+    </section>
+
+    <section class="grupo">
+      <h2>Circunstancias especiales <span class="opcional">(opcional, puede marcar varias)</span></h2>
+      <div class="botones chips" id="grupo-circ">
+        <button type="button" data-valor="subita">Muerte súbita</button>
+        <button type="button" data-valor="tragica">Muerte trágica / accidente</button>
+        <button type="button" data-valor="enfermedad">Larga enfermedad</button>
+        <button type="button" data-valor="madre">Madre de familia</button>
+        <button type="button" data-valor="padre">Padre de familia</button>
+        <button type="button" data-valor="afligida">Familia muy afligida</button>
+        <button type="button" data-valor="alejado">Persona alejada de la fe</button>
+      </div>
+    </section>
+
+    <p id="aviso" class="aviso oculto">Seleccione el sexo, la edad y el lugar para continuar.</p>
+
+    <button type="button" id="btn-comenzar" class="btn-principal">Comenzar el rito</button>
+  </main>
+
+  <!-- ======== PANTALLA DEL RITO ======== -->
+  <main id="rito" class="pantalla oculto">
+    <nav class="barra">
+      <button type="button" id="btn-volver" title="Volver a la configuración">&#8592; Volver</button>
+      <div class="barra-derecha">
+        <button type="button" id="btn-menos" title="Reducir letra">A&minus;</button>
+        <button type="button" id="btn-mas" title="Agrandar letra">A+</button>
+        <button type="button" id="btn-tema" title="Modo claro / oscuro">&#9789;</button>
+        <button type="button" id="btn-imprimir" title="Imprimir">&#128424;</button>
+      </div>
+    </nav>
+    <article id="contenido-rito" class="rito"></article>
+  </main>
+
+  <script src="textos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

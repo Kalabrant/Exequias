@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1c1322">
+<title>Unción de moribundos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobria, tierna, de libro litúrgico; pensada para leerse junto a una cama de hospital.
+   IDEA: un ritual de bolsillo — rúbricas en rojo, respuestas en negrita, cintas de marcador.
+   PICTURE: la propia herramienta: botón de emergencia grande y el rito paso a paso.
+   COLOUR and TYPE: noche violeta profunda / papel marfil, rojo de rúbrica; EB Garamond + Inter.
+   LAYOUT: una columna, pestañas arriba, barra inferior de tamaño de letra y pantalla. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2e8,#1c1322);--card:light-dark(#fffdf8,#261b2e);--ink:light-dark(#22161f,#efe6dc);--soft:light-dark(#6b5a66,#b9a9b4);--rub:light-dark(#a8231b,#ee8a7c);--line:light-dark(#e3d8c8,#3a2b44);--vio:light-dark(#4b2a5e,#c9a6dd);--fs:21px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+header{padding:18px max(5vw,16px) 8px;max-width:760px;margin:auto}
+h1{font:600 32px/1.05 'EB Garamond',Georgia,serif;margin:0 0 4px;text-wrap:balance}
+header p{margin:0;color:var(--soft);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;padding:10px 14px;border-radius:22px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--vio);color:var(--bg)}
+nav a.em{color:var(--rub);font-weight:700}nav a.em[aria-current]{background:var(--rub);color:#fff}
+main{max-width:760px;margin:auto;padding:12px max(5vw,16px)}
+section{display:none}section.on{display:block}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.step h2{font:700 13px/1.3 Inter,sans-serif;color:var(--vio);margin:0 0 8px;display:flex;gap:10px;align-items:baseline}
+.step h2 b{font:600 22px/1 'EB Garamond',serif;color:var(--rub)}
+.t{font:400 var(--fs)/1.5 'EB Garamond',Georgia,serif;margin:0 0 .55em}
+.r{font-weight:600}
+.r::before{content:"R. ";color:var(--rub)}
+.v::before{content:"V. ";color:var(--rub);font-weight:600}
+.rub{font:italic 400 calc(var(--fs)*.82)/1.45 'EB Garamond',serif;color:var(--rub);margin:0 0 .6em}
+.form{border-left:4px solid var(--rub);padding-left:14px;font-weight:600}
+.cross{color:var(--rub)}
+.opt{font-size:13px;color:var(--soft);font-weight:500}
+.lead{font:400 18px/1.45 'EB Garamond',serif;color:var(--soft);margin:4px 0 16px}
+.note{font-size:15px;line-height:1.55}.note li{margin-bottom:8px}.note b{color:var(--vio)}
+small.src{display:block;color:var(--soft);font-size:13px;margin:18px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar button{font:600 16px Inter,sans-serif;min-height:44px;min-width:52px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.bar button[aria-pressed=true]{background:var(--vio);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--rub);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+<h1>Unción de moribundos</h1>
+<p>Penitencia · Indulgencia plenaria · Unción · Viático · Recomendación del alma</p>
+</header>
+<nav class="scroll" aria-label="Secciones">
+<a href="#emergencia" class="em">⚠ Emergencia</a>
+<a href="#continuo">Rito continuo</a>
+<a href="#recomendacion">Recomendación del alma</a>
+<a href="#notas">Normas</a>
+</nav>
+<main>
+
+<section id="emergencia">
+<p class="lead">Peligro inminente de muerte. Lo esencial, en este orden. Si el tiempo se acaba, pase directamente a la unción.</p>
+<div class="step"><h2><b>1</b>Absolución</h2>
+<p class="rub">Si puede, que confiese aunque sea con un gesto. Forma breve en peligro de muerte:</p>
+<p class="t form">Yo te absuelvo de tus pecados en el nombre del Padre, <span class="cross">✠</span> y del Hijo, y del Espíritu Santo.</p>
+<p class="t r">Amén.</p></div>
+<div class="step"><h2><b>2</b>Indulgencia plenaria</h2>
+<p class="t form">Yo, por la facultad que me ha sido concedida por la Sede Apostólica, te concedo la indulgencia plenaria y el perdón de todos los pecados, en el nombre del Padre, <span class="cross">✠</span> y del Hijo, y del Espíritu Santo.</p>
+<p class="t r">Amén.</p></div>
+<div class="step"><h2><b>3</b>Unción</h2>
+<p class="rub">En caso de necesidad basta una sola unción en la frente (o en otra parte del cuerpo), diciendo la fórmula íntegra.</p>
+<p class="t form">Por esta santa unción y por su bondadosa misericordia te ayude el Señor con la gracia del Espíritu Santo.</p>
+<p class="t r">Amén.</p>
+<p class="t form">Para que, libre de tus pecados, te conceda la salvación y te conforte en tu enfermedad.</p>
+<p class="t r">Amén.</p></div>
+<div class="step"><h2><b>4</b>Viático <span class="opt">si puede tragar</span></h2>
+<p class="t form">El Cuerpo de Cristo.</p><p class="t r">Amén.</p>
+<p class="t">Que Él te guarde y te lleve a la vida eterna.</p><p class="t r">Amén.</p></div>
+<div class="step"><h2><b>5</b>Padre nuestro y bendición</h2>
+<p class="rub">Si hay tiempo, todos rezan el Padrenuestro. Después, la recomendación del alma.</p></div>
+</section>
+
+<section id="continuo">
+<p class="lead">Rito continuo de penitencia, unción y viático, para cuando hay algo de tiempo.</p>
+<div class="step"><h2><b>1</b>Saludo</h2>
+<p class="t v">La paz a esta casa y a todos los que en ella habitan.</p>
+<p class="t r">Y con tu espíritu.</p>
+<p class="rub">Breve monición a los presentes. Puede rociarse agua bendita.</p></div>
+
+<div class="step"><h2><b>2</b>Sacramento de la Penitencia</h2>
+<p class="rub">Si el enfermo puede, confesión individual. Si no, acto penitencial con todos:</p>
+<p class="t">Yo confieso ante Dios todopoderoso y ante vosotros, hermanos, que he pecado mucho de pensamiento, palabra, obra y omisión. Por mi culpa, por mi culpa, por mi gran culpa. Por eso ruego a santa María, siempre Virgen, a los ángeles, a los santos y a vosotros, hermanos, que intercedáis por mí ante Dios, nuestro Señor.</p>
+<p class="rub">Absolución:</p>
+<p class="t form">Dios, Padre misericordioso, que reconcilió consigo al mundo por la muerte y la resurrección de su Hijo y derramó el Espíritu Santo para la remisión de los pecados, te conceda, por el ministerio de la Iglesia, el perdón y la paz. Y yo te absuelvo de tus pecados en el nombre del Padre, <span class="cross">✠</span> y del Hijo, y del Espíritu Santo.</p>
+<p class="t r">Amén.</p></div>
+
+<div class="step"><h2><b>3</b>Indulgencia plenaria</h2>
+<p class="t form">Por los sacrosantos misterios de la redención humana, Dios todopoderoso te perdone las penas de la vida presente y de la futura, te abra las puertas del paraíso y te conduzca a los gozos eternos.</p>
+<p class="t r">Amén.</p>
+<p class="rub">O bien:</p>
+<p class="t">Yo, por la facultad que me ha sido concedida por la Sede Apostólica, te concedo la indulgencia plenaria y el perdón de todos los pecados, en el nombre del Padre, <span class="cross">✠</span> y del Hijo, y del Espíritu Santo.</p>
+<p class="t r">Amén.</p></div>
+
+<div class="step"><h2><b>4</b>Profesión de fe bautismal</h2>
+<p class="t v">¿Crees en Dios, Padre todopoderoso, creador del cielo y de la tierra?</p><p class="t r">Sí, creo.</p>
+<p class="t v">¿Crees en Jesucristo, su único Hijo, nuestro Señor, que nació de santa María Virgen, murió, fue sepultado, resucitó de entre los muertos y está sentado a la derecha del Padre?</p><p class="t r">Sí, creo.</p>
+<p class="t v">¿Crees en el Espíritu Santo, en la santa Iglesia católica, en la comunión de los santos, en el perdón de los pecados, en la resurrección de los muertos y en la vida eterna?</p><p class="t r">Sí, creo.</p></div>
+
+<div class="step"><h2><b>5</b>Palabra de Dios <span class="opt">opcional</span></h2>
+<p class="rub">Santiago 5, 14-15</p>
+<p class="t">¿Está enfermo alguno de vosotros? Llame a los presbíteros de la Iglesia, que oren sobre él y lo unjan con óleo en el nombre del Señor. La oración hecha con fe salvará al enfermo y el Señor lo levantará; y si ha cometido pecados, le serán perdonados.</p></div>
+
+<div class="step"><h2><b>6</b>Súplica breve</h2>
+<p class="t v">Señor, visita a este hermano nuestro y confórtalo con esta santa unción.</p><p class="t r">Te rogamos, óyenos.</p>
+<p class="t v">Líbralo de todo mal y alivia sus sufrimientos.</p><p class="t r">Te rogamos, óyenos.</p>
+<p class="t v">Asiste a quienes lo cuidan y acompañan.</p><p class="t r">Te rogamos, óyenos.</p>
+<p class="t v">Concédele la vida y la salvación.</p><p class="t r">Te rogamos, óyenos.</p></div>
+
+<div class="step"><h2><b>7</b>Imposición de manos</h2>
+<p class="rub">El sacerdote impone las manos sobre la cabeza del enfermo, en silencio.</p></div>
+
+<div class="step"><h2><b>8</b>Acción de gracias sobre el óleo bendecido</h2>
+<p class="t v">Bendito seas, Dios, Padre todopoderoso, que enviaste a tu Hijo al mundo por nosotros y por nuestra salvación.</p><p class="t r">Bendito seas por siempre, Señor.</p>
+<p class="t v">Bendito seas, Dios, Hijo unigénito, que te hiciste hombre para sanar nuestras enfermedades.</p><p class="t r">Bendito seas por siempre, Señor.</p>
+<p class="t v">Bendito seas, Dios, Espíritu Santo Paráclito, que con tu fuerza sostienes nuestra debilidad.</p><p class="t r">Bendito seas por siempre, Señor.</p></div>
+
+<div class="step"><h2><b>9</b>Santa Unción</h2>
+<p class="rub">Unge la frente, diciendo:</p>
+<p class="t form">Por esta santa unción y por su bondadosa misericordia te ayude el Señor con la gracia del Espíritu Santo.</p>
+<p class="t r">Amén.</p>
+<p class="rub">Unge las palmas de las manos, diciendo:</p>
+<p class="t form">Para que, libre de tus pecados, te conceda la salvación y te conforte en tu enfermedad.</p>
+<p class="t r">Amén.</p></div>
+
+<div class="step"><h2><b>10</b>Oración después de la unción</h2>
+<p class="t">Señor Jesucristo, Redentor nuestro, que tomaste sobre ti nuestros dolores: mira con bondad a este hermano nuestro, que espera de ti la salvación del alma y del cuerpo. Fortalécelo con tu gracia, sostenlo en la prueba y, unido a tu Pasión, llévalo a la gloria de tu Resurrección. Tú que vives y reinas por los siglos de los siglos.</p>
+<p class="t r">Amén.</p></div>
+
+<div class="step"><h2><b>11</b>Padre nuestro</h2>
+<p class="t">Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal.</p>
+<p class="t r">Amén.</p></div>
+
+<div class="step"><h2><b>12</b>Viático</h2>
+<p class="t v">Este es el Cordero de Dios, que quita el pecado del mundo. Dichosos los invitados a la cena del Señor.</p>
+<p class="t r">Señor, no soy digno de que entres en mi casa, pero una palabra tuya bastará para sanarme.</p>
+<p class="t form">El Cuerpo de Cristo.</p><p class="t r">Amén.</p>
+<p class="t">Que Él te guarde y te lleve a la vida eterna.</p><p class="t r">Amén.</p>
+<p class="rub">Breve silencio. Oración:</p>
+<p class="t">Oh Dios, salud eterna de los que creen en ti: concede a nuestro hermano, que ha recibido con fe el Cuerpo de tu Hijo como viático, llegar seguro a tu reino de luz y de vida. Por Jesucristo, nuestro Señor.</p><p class="t r">Amén.</p></div>
+
+<div class="step"><h2><b>13</b>Bendición</h2>
+<p class="t">Que Dios Padre te bendiga.</p><p class="t r">Amén.</p>
+<p class="t">Que el Hijo de Dios te sane.</p><p class="t r">Amén.</p>
+<p class="t">Que el Espíritu Santo te ilumine.</p><p class="t r">Amén.</p>
+<p class="t">Y la bendición de Dios todopoderoso, Padre, <span class="cross">✠</span> Hijo y Espíritu Santo, descienda sobre ti y permanezca para siempre.</p><p class="t r">Amén.</p>
+<p class="rub">Puede darse a besar el crucifijo.</p></div>
+</section>
+
+<section id="recomendacion">
+<p class="lead">Para los momentos de la agonía. Leer despacio; pueden intercalarse jaculatorias.</p>
+<div class="step"><h2>Jaculatorias</h2>
+<p class="t">Jesús, José y María, os doy el corazón y el alma mía.</p>
+<p class="t">Padre, en tus manos encomiendo mi espíritu.</p>
+<p class="t">Señor Jesús, recibe mi espíritu.</p>
+<p class="t">Santa María, ruega por mí.</p></div>
+<div class="step"><h2>Letanía breve</h2>
+<p class="t v">Señor, ten piedad.</p><p class="t r">Señor, ten piedad.</p>
+<p class="t v">Santa María, Madre de Dios,</p><p class="t r">ruega por él.</p>
+<p class="t v">San Miguel, santos ángeles de Dios,</p><p class="t r">rogad por él.</p>
+<p class="t v">San José,</p><p class="t r">ruega por él.</p>
+<p class="t v">Santos Pedro y Pablo, santa Lucía, todos los santos y santas de Dios,</p><p class="t r">rogad por él.</p>
+<p class="t v">Por tu muerte y resurrección,</p><p class="t r">líbralo, Señor.</p></div>
+<div class="step"><h2>Sal, alma cristiana <span class="opt">Proficiscere</span></h2>
+<p class="t">Sal de este mundo, alma cristiana, en el nombre de Dios Padre todopoderoso, que te creó; en el nombre de Jesucristo, Hijo de Dios vivo, que padeció por ti; en el nombre del Espíritu Santo, que fue derramado sobre ti. Que hoy tu morada sea en la paz y tu habitación en la santa Sión, con santa María Virgen, Madre de Dios, con san José y con todos los ángeles y santos de Dios.</p>
+<p class="t">Vuelve a tu Creador, que te formó del barro de la tierra. Que al salir de esta vida te salgan al encuentro santa María, los ángeles y todos los santos. Que veas a tu Redentor cara a cara y goces de la visión de Dios por los siglos de los siglos.</p>
+<p class="t r">Amén.</p></div>
+<div class="step"><h2>Tras el fallecimiento</h2>
+<p class="t">Dale, Señor, el descanso eterno.</p><p class="t r">Y brille para él la luz perpetua.</p>
+<p class="t">Descanse en paz.</p><p class="t r">Amén.</p>
+<p class="rub">Si consta la muerte, no se administra la unción: se ora por el difunto y se consuela a la familia.</p></div>
+</section>
+
+<section id="notas">
+<div class="step note"><h2>Normas canónicas</h2>
+<ul>
+<li><b>c. 976</b> — En peligro de muerte cualquier sacerdote absuelve válida y lícitamente de toda censura y pecado, aunque no tenga facultad.</li>
+<li><b>c. 1000 §1</b> — En caso de necesidad basta una sola unción en la frente u otra parte del cuerpo, con la fórmula íntegra.</li>
+<li><b>c. 999, 2°</b> — En caso de necesidad, cualquier presbítero puede bendecir el óleo, dentro de la celebración.</li>
+<li><b>c. 1005</b> — En la duda de si el enfermo ha alcanzado el uso de razón, está gravemente enfermo o ha fallecido, adminístrese el sacramento.</li>
+<li><b>c. 1006</b> — Debe darse a quienes, estando en sus facultades, lo hayan pedido al menos implícitamente.</li>
+<li><b>c. 1007</b> — No se dé a quienes persisten obstinadamente en pecado grave manifiesto.</li>
+<li><b>c. 921</b> — Los fieles en peligro de muerte deben ser alimentados con el Viático; puede recibirse de nuevo en días sucesivos.</li>
+<li><b>c. 1004 §2</b> — Puede repetirse si el enfermo, tras recuperarse, recae, o si se agrava en la misma enfermedad.</li>
+</ul></div>
+<small class="src">Las fórmulas sacramentales siguen el Ritual de la Unción y de la pastoral de enfermos; las oraciones de los pasos 6, 10 y 12 y la traducción del Proficiscere son versiones abreviadas para uso de urgencia. Contrasta con la edición oficial de tu Conferencia Episcopal cuando puedas.</small>
+</section>
+</main>
+
+<div class="bar">
+<button id="dn" aria-label="Letra más pequeña">A−</button>
+<button id="up" aria-label="Letra más grande">A+</button>
+<button id="wk" aria-pressed="false">Pantalla encendida</button>
+</div>
+
+<script>
+{
+const views=['emergencia','continuo','recomendacion','notas'];
+const show=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'emergencia';
+ for(const s of document.querySelectorAll('section'))s.classList.toggle('on',s.id===v);
+ for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ window.scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+let fs=21;try{fs=+localStorage.getItem('fs')||21}catch(e){}
+const setFs=n=>{fs=Math.max(16,Math.min(34,n));document.documentElement.style.setProperty('--fs',fs+'px');try{localStorage.setItem('fs',fs)}catch(e){}};
+setFs(fs);
+document.getElementById('dn').onclick=()=>setFs(fs-2);
+document.getElementById('up').onclick=()=>setFs(fs+2);
+const wk=document.getElementById('wk');let lock=null;
+wk.onclick=async()=>{
+ try{if(lock){await lock.release();lock=null;wk.setAttribute('aria-pressed','false');wk.textContent='Pantalla encendida';return}
+  lock=await navigator.wakeLock.request('screen');wk.setAttribute('aria-pressed','true');wk.textContent='Pantalla: activa';
+  lock.addEventListener('release',()=>{lock=null;wk.setAttribute('aria-pressed','false');wk.textContent='Pantalla encendida'})}
+ catch(e){wk.textContent='No disponible aquí'}};
+}
+</script>
+</body>
+</html>
